@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おたすけ便 | 天理市限定 買い物代行サービス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #E07B4F;
+    --primary-light: #F5E4D8;
+    --primary-dark: #B85A2E;
+    --accent: #5E9E75;
+    --accent-light: #D8EFE0;
+    --text: #2D2016;
+    --text-muted: #7A6658;
+    --bg: #FFFBF7;
+    --bg-warm: #FDF4EB;
+    --border: #E8D9CB;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ナビゲーション */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,251,247,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-logo span { font-size: 1.5rem; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .nav-cta {
+    background: var(--primary);
+    color: white !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.85rem !important;
+  }
+
+  .nav-cta:hover { background: var(--primary-dark); color: white !important; }
+
+  /* ハンバーガーメニュー */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  /* ヒーローセクション */
+  .hero {
+    background: linear-gradient(135deg, var(--bg-warm) 0%, #FEF9F5 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    border-radius: 2rem;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--primary);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(224,123,79,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224,123,79,0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 0.85rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+  }
+
+  /* 特徴ポイント */
+  .features {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .feature-item .icon {
+    width: 28px;
+    height: 28px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* セクション共通 */
+  section { padding: 4rem 2rem; }
+
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  .section-head { margin-bottom: 3rem; }
+
+  /* 流れ */
+  #flow { background: var(--bg-warm); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-family: 'Noto Serif JP', serif;
+  }
+
+  .step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+
+  .step-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .step-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .step-arrow {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--border);
+    font-size: 1.5rem;
+  }
+
+  /* 料金表 */
+  #price { background: white; }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .price-card {
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .price-card.featured {
+    border-color: var(--primary);
+    position: relative;
+  }
+
+  .price-card.featured::before {
+    content: '人気プラン';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 0.25rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .price-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-amount {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-amount span { font-size: 1rem; color: var(--text-muted); font-family: 'Noto Sans JP'; font-weight: 400; }
+
+  .price-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.7;
+  }
+
+  .price-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .price-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .price-items li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .price-note {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    font-size: 0.88rem;
+    color: var(--primary-dark);
+    margin-top: 2rem;
+    line-height: 1.7;
+  }
+
+  /* 対応エリア */
+  #area { background: var(--bg-warm); }
+
+  .area-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .area-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .area-tag {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.88rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .area-tag.main {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  .store-list {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .store-list h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+
+  .store-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .store-item:last-child { border-bottom: none; }
+
+  .store-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* FAQ */
+  #faq { background: white; }
+
+  .faq-list { max-width: 700px; display: flex; flex-direction: column; gap: 0; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 1.25rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .faq-question:hover { color: var(--primary); }
+
+  .faq-question .q-label {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .faq-question .faq-toggle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .faq-item.open .faq-answer { max-height: 400px; }
+
+  .faq-answer-inner {
+    padding: 0 0 1.25rem 2rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* 依頼フォーム */
+  #contact {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-light) 100%);
+  }
+
+  .contact-box {
+    background: white;
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group label .req {
+    color: var(--primary);
+    margin-left: 0.25rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--primary);
+    background: white;
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 3rem;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 16px rgba(224,123,79,0.3);
+  }
+
+  .form-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224,123,79,0.4);
+  }
+
+  .form-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+
+  /* LINE連絡 */
+  .line-contact {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #06C755;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(6,199,85,0.3);
+  }
+
+  .line-btn:hover {
+    background: #05a848;
+    transform: translateY(-2px);
+  }
+
+  .line-icon {
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  /* フッター */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.6);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  footer a:hover { color: white; }
+
+  .footer-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  /* 成功メッセージ */
+  .success-msg {
+    display: none;
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    color: var(--accent);
+    font-weight: 500;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* モバイル対応 */
+  @media (max-width: 768px) {
+    nav { padding: 0.75rem 1.25rem; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; gap: 1rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero { padding: 3.5rem 1.25rem 3rem; }
+    section { padding: 3rem 1.25rem; }
+    .area-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-box { padding: 2rem 1.25rem; }
+    .steps { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+  }
+
+  /* アニメーション */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .fade-in-1 { animation-delay: 0.1s; }
+  .fade-in-2 { animation-delay: 0.2s; }
+  .fade-in-3 { animation-delay: 0.3s; }
+  .fade-in-4 { animation-delay: 0.4s; }
+  .fade-in-5 { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span>🛒</span> おたすけ便
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#flow">ご利用の流れ</a></li>
+    <li><a href="#price">料金</a></li>
+    <li><a href="#area">対応エリア</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+    <li><a href="#contact" class="nav-cta">依頼する</a></li>
+  </ul>
+</nav>
+
+<!-- ヒーロー -->
+<header class="hero">
+  <div class="badge">🌸 天理市限定サービス</div>
+  <h1 class="fade-in fade-in-1">
+    お買い物、<em>おまかせください。</em><br>天理市内どこでも代行します。
+  </h1>
+  <p class="fade-in fade-in-2">
+    外出が難しい方・お忙しい方のために、<br>
+    地元スタッフが丁寧にお買い物を代行するサービスです。
+  </p>
+  <div class="hero-buttons fade-in fade-in-3">
+    <a href="#contact" class="btn-primary">📝 今すぐ依頼する</a>
+    <a href="#flow" class="btn-secondary">使い方を見る →</a>
+  </div>
+  <div class="features fade-in fade-in-4">
+    <div class="feature-item">
+      <div class="icon">✅</div>
+      完全無料相談
+    </div>
+    <div class="feature-item">
+      <div class="icon">📍</div>
+      天理市内全域対応
+    </div>
+    <div class="feature-item">
+      <div class="icon">💳</div>
+      後払いOK
+    </div>
+    <div class="feature-item">
+      <div class="icon">📱</div>
+      LINEで依頼可
+    </div>
+  </div>
+</header>
+
+<!-- ご利用の流れ -->
+<section id="flow">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">HOW TO USE</div>
+      <h2 class="section-title">ご利用の流れ</h2>
+      <p class="section-sub">LINEまたはウェブフォームから、かんたん4ステップで依頼できます。</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">📝</div>
+        <h3>ご依頼</h3>
+        <p>LINEまたはフォームから、ほしいものを教えてください。写真やURLも大丈夫です。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">🛒</div>
+        <h3>お買い物</h3>
+        <p>スタッフが店舗へ行き、商品を代わりに購入します。複数店舗のまとめ買いもOK。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">🚗</div>
+        <h3>お届け</h3>
+        <p>ご自宅や指定の場所へお届けします。時間帯のご希望もお気軽にどうぞ。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">💰</div>
+        <h3>お支払い</h3>
+        <p>商品代金＋手数料をお支払いください。現金・PayPayに対応しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 料金表 -->
+<section id="price">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">PRICING</div>
+      <h2 class="section-title">料金案内</h2>
+      <p class="section-sub">商品代金は実費いただきます。手数料は注文内容によって異なります。</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">ライトプラン</div>
+        <div class="price-amount">500<span>円〜 / 回</span></div>
+        <div class="price-desc">1〜3品程度の少量のお買い物に。食材・日用品など手軽な依頼向け。</div>
+        <ul class="price-items">
+          <li>1〜3品まで</li>
+          <li>天理市内1店舗</li>
+          <li>翌日以降お届け</li>
+          <li>現金・PayPay対応</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">スタンダードプラン</div>
+        <div class="price-amount">1,000<span>円〜 / 回</span></div>
+        <div class="price-desc">複数品・複数店舗のまとめ買い。まとめてお願いしたい方に最適なプランです。</div>
+        <ul class="price-items">
+          <li>品数制限なし</li>
+          <li>最大2店舗まわります</li>
+          <li>時間帯指定OK</li>
+          <li>現金・PayPay対応</li>
+          <li>領収書お渡し</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-name">定期プラン</div>
+        <div class="price-amount">要相談<span> / 月</span></div>
+        <div class="price-desc">週1回など定期的なお買い物代行。継続的にご利用の方はお得になります。</div>
+        <ul class="price-items">
+          <li>週1〜のご利用向け</li>
+          <li>スケジュール固定</li>
+          <li>お得な月額料金</li>
+          <li>担当スタッフ固定</li>
+          <li>LINE優先対応</li>
+        </ul>
+      </div>
+    </div>
+    <div class="price-note">
+      💡 <strong>商品代金は別途実費</strong>をいただきます。レシートをそのままお渡しするので安心です。<br>
+      遠方エリア・重量物は追加料金をいただく場合があります。詳細はお気軽にご相談ください。
+    </div>
+  </div>
+</section>
+
+<!-- 対応エリア・店舗 -->
+<section id="area">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">SERVICE AREA</div>
+      <h2 class="section-title">対応エリア・よく行くお店</h2>
+      <p class="section-sub">天理市内全域に対応しています。ご自宅への配達エリアもお気軽にご確認ください。</p>
+    </div>
+    <div class="area-grid">
+      <div>
+        <p style="font-size:0.85rem;font-weight:700;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem;">配達エリア（天理市内）</p>
+        <div class="area-list">
+          <div class="area-tag main">天理駅周辺</div>
+          <div class="area-tag main">丹波市町</div>
+          <div class="area-tag">川原城町</div>
+          <div class="area-tag">新泉町</div>
+          <div class="area-tag">別所町</div>
+          <div class="area-tag">岸田町</div>
+          <div class="area-tag">柳本町</div>
+          <div class="area-tag">長柄町</div>
+          <div class="area-tag">萱生町</div>
+          <div class="area-tag">その他全域</div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">※上記以外のエリアもご相談ください</p>
+      </div>
+      <div class="store-list">
+        <h3>よく利用する店舗例</h3>
+        <div class="store-item">
+          <div class="store-icon">🏪</div>
+          <div>
+            <div style="font-weight:500;font-size:0.9rem;">イオン天理店</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">食料品・日用品・衣料品など</div>
+          </div>
+        </div>
+        <div class="store-item">
+          <div class="store-icon">💊</div>
+          <div>
+            <div style="font-weight:500;font-size:0.9rem;">ドラッグストア各店</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">薬・化粧品・日用品</div>
+          </div>
+        </div>
+        <div class="store-item">
+          <div class="store-icon">🍎</div>
+          <div>
+            <div style="font-weight:500;font-size:0.9rem;">スーパー各店</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">生鮮食品・惣菜など</div>
+          </div>
+        </div>
+        <div class="store-item">
+          <div class="store-icon">🏬</div>
+          <div>
+            <div style="font-weight:500;font-size:0.9rem;">ホームセンター</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">園芸・工具・雑貨など</div>
+          </div>
+        </div>
+        <div class="store-item">
+          <div class="store-icon">📦</div>
+          <div>
+            <div style="font-weight:500;font-size:0.9rem;">その他ご希望の店舗</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">天理市内ならご相談ください</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-label">Q</span>
+          <span style="flex:1">当日依頼はできますか？</span>
+          <span class="faq-toggle">＋</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            当日依頼はスタッフの空き状況によって対応可能な場合があります。なるべく前日までにご連絡いただくと確実です。LINEで「今日お願いしたい」とご相談ください。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-label">Q</span>
+          <span style="flex:1">食品・生鮮品の購入はお願いできますか？</span>
+          <span class="faq-toggle">＋</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            はい、食品・生鮮品も対応しています。保冷バッグを持参し、なるべく早くお届けするよう努めます。夏場など特に鮮度が心配な場合はご依頼時にお知らせください。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-label">Q</span>
+          <span style="flex:1">支払い方法を教えてください。</span>
+          <span class="faq-toggle">＋</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            現金またはPayPayでのお支払いに対応しています。お届け時にレシートとともにお渡ししますので、商品代金＋手数料をその場でお支払いください。前払いも可能です。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-label">Q</span>
+          <span style="flex:1">商品が見つからなかった場合はどうなりますか？</span>
+          <span class="faq-toggle">＋</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            在庫がなかった場合や代替品が必要な場合は、事前にLINEまたはお電話でご確認します。代替品の購入を進めてほしい場合はその旨もご依頼時にお伝えください。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-label">Q</span>
+          <span style="flex:1">重いものや大きなものは運んでもらえますか？</span>
+          <span class="faq-toggle">＋</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            お米・飲料・洗剤など重いものも対応できます。ただし、量や距離によって追加料金をいただく場合があります。事前にご相談ください。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-label">Q</span>
+          <span style="flex:1">天理市外のスーパーでも代行してもらえますか？</span>
+          <span class="faq-toggle">＋</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            基本的には天理市内限定のサービスですが、近隣エリアの場合はご相談ください。追加の交通費・時間がかかる場合はその分ご負担いただく形になります。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 依頼フォーム -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-head" style="text-align:center">
+      <div class="section-label">REQUEST</div>
+      <h2 class="section-title">お買い物を依頼する</h2>
+      <p class="section-sub" style="margin:0 auto">フォームに入力して送信するか、LINEでもお気軽にどうぞ。</p>
+    </div>
+
+    <div style="text-align:center;margin-bottom:2rem">
+      <a href="#" class="line-btn">
+        <span class="line-icon">💬</span>
+        LINEで相談する（おすすめ）
+      </a>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem">LINEアカウント：@otasukebin-tenri（例）</p>
+    </div>
+
+    <div class="contact-box">
+      <form id="requestForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>お名前<span class="req">*</span></label>
+            <input type="text" placeholder="田中 花子" required>
+          </div>
+          <div class="form-group">
+            <label>電話番号<span class="req">*</span></label>
+            <input type="tel" placeholder="090-0000-0000" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>お届け先住所<span class="req">*</span></label>
+          <input type="text" placeholder="天理市○○町1-2-3" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>希望プラン</label>
+            <select>
+              <option value="">選択してください</option>
+              <option>ライトプラン（500円〜）</option>
+              <option>スタンダードプラン（1,000円〜）</option>
+              <option>定期プラン（要相談）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>希望日時</label>
+            <input type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>お買い物リスト<span class="req">*</span></label>
+          <textarea placeholder="例：&#10;・豆腐 2丁（スーパーで）&#10;・トイレットペーパー 12ロール&#10;・牛乳 1L×2本" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>その他ご要望</label>
+          <textarea placeholder="銘柄の指定、代替品の可否、時間帯の希望など" style="min-height:70px"></textarea>
+        </div>
+        <button type="submit" class="form-submit">📝 依頼内容を送信する</button>
+        <p class="form-note">
+          送信後、確認のご連絡を差し上げます（通常1時間以内）。<br>
+          お急ぎの場合はLINEからご連絡ください。
+        </p>
+        <div class="success-msg" id="successMsg">
+          ✅ 送信しました！確認のご連絡をお待ちください。
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-logo">🛒 おたすけ便</div>
+  <p>天理市限定 買い物代行サービス</p>
+  <br>
+  <p>
+    対応時間：月〜土 9:00〜18:00 ／ 日・祝 応相談<br>
+    LINE：@otasukebin-tenri ／ Tel：000-0000-0000（例）
+  </p>
+  <br>
+  <p style="font-size:0.8rem;opacity:0.5">© 2025 おたすけ便 All rights reserved.</p>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = '送信中...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('requestForm').reset();
+    btn.textContent = '📝 依頼内容を送信する';
+    btn.disabled = false;
+  }, 1000);
+}
+
+// ハンバーガーメニュー
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// スクロールアニメーション
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+      e.target.style.opacity = '1';
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.step-card, .price-card, .area-tag').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// ナビリンクのスムーススクロール（ハンバーガーメニューを閉じる）
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
